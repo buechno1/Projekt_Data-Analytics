@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a60aeb7309ee791bb77889407d0f21f7 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <div style="position:fixed;top:12px;left:55px;z-index:9999;background:white;padding:8px 14px;
+     border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);color:#0B1530">
+     <div style="font-size:16px;font-weight:bold">Zugverspätungen an sechs Schweizer Hauptbahnhöfen</div>
+     <div style="font-size:12px;color:#555">Januar bis Juni 2024 · Ansicht oben rechts wählen ·
+     Bahnhof anklicken für Details</div></div><div class="legende" data-ansicht="1 · Verspätungen: alle Züge" style="position:fixed;bottom:30px;left:20px;z-index:9999;background:white;padding:10px 14px;width:330px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font-size:12px;line-height:1.5;color:#0B1530;display:block"><b>Anteil verspäteter Halte (alle Züge)</b><br>
+        Wie viel Prozent der Halte am Bahnhof waren mindestens 3 Minuten verspätet?<br>
+        <b>Je grösser und röter der Kreis, desto mehr Verspätungen.</b><br><span style="color:#2BB3A3;font-size:16px">&#9679;</span> unter 5 % &nbsp; <span style="color:#F2A541;font-size:16px">&#9679;</span> 5 bis 7 % &nbsp; <span style="color:#E4572E;font-size:16px">&#9679;</span> über 7 %</div><div class="legende" data-ansicht="2 · Verspätungen: ohne internationale Züge" style="position:fixed;bottom:30px;left:20px;z-index:9999;background:white;padding:10px 14px;width:330px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font-size:12px;line-height:1.5;color:#0B1530;display:none"><b>Anteil verspäteter Halte ohne internationale Züge</b><br>
+        Wie Ansicht 1, aber ohne Züge aus dem Ausland (ICE, EC, TGV, TER, …).<br>
+        <b>Vergleich mit Ansicht 1:</b> Wird ein Kreis deutlich kleiner (v.a. Basel), kommen viele
+        Verspätungen aus dem Ausland.<br><span style="color:#2BB3A3;font-size:16px">&#9679;</span> unter 5 % &nbsp; <span style="color:#F2A541;font-size:16px">&#9679;</span> 5 bis 7 % &nbsp; <span style="color:#E4572E;font-size:16px">&#9679;</span> über 7 %</div><div class="legende" data-ansicht="3 · Wettereffekt: starker Regen vs. trocken" style="position:fixed;bottom:30px;left:20px;z-index:9999;background:white;padding:10px 14px;width:330px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font-size:12px;line-height:1.5;color:#0B1530;display:none"><b>Wie stark wirkt starker Regen?</b><br>
+        Differenz des Anteils verspäteter Halte bei starkem Regen (&gt; 1 mm/h) und bei trockenem Wetter,
+        in Prozentpunkten (Pp.).<br>
+        Beispiel Genf: trocken 8.2 %, starker Regen 18.1 % → <b>+9.9 Pp.</b><br>
+        <b>Je grösser und röter der Kreis, desto wetteranfälliger der Bahnhof.</b><br>
+        <span style="color:#2BB3A3;font-size:16px">&#9679;</span> unter 2 Pp. &nbsp; <span style="color:#F2A541;font-size:16px">&#9679;</span> 2 bis 5 Pp. &nbsp; <span style="color:#E4572E;font-size:16px">&#9679;</span> über 5 Pp.</div>
+    
+            <div class="folium-map" id="map_a60aeb7309ee791bb77889407d0f21f7" ></div>
+        
+</body>
+<script>
+    
+    
+window.addEventListener('load', function() {
+    map_a60aeb7309ee791bb77889407d0f21f7.on('baselayerchange', function(e) {
+        document.querySelectorAll('.legende').forEach(function(d) {
+            d.style.display = (d.dataset.ansicht === e.name) ? 'block' : 'none';
+        });
+    });
+});
+    
+            var map_a60aeb7309ee791bb77889407d0f21f7 = L.map(
+                "map_a60aeb7309ee791bb77889407d0f21f7",
+                {
+                    center: [46.85, 7.6],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_13ba0e10ebf2182875929cdcce429eb4 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_13ba0e10ebf2182875929cdcce429eb4.addTo(map_a60aeb7309ee791bb77889407d0f21f7);
+        
+    
+            var feature_group_d58cc3dda7b29cf7c814a664d28fc154 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_860fd561e3e1083493234a6b390ef668 = L.circleMarker(
+                [47.3779, 8.5403],
+                {"bubblingMouseEvents": true, "color": "#F2A541", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F2A541", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.735399569755398, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+        var popup_dec5230a330c654b92d8e104e4afe493 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_aba7d083c76e681a5221b2f201854e33 = $(`<div id="html_aba7d083c76e681a5221b2f201854e33" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Zürich HB</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>6.9%</b><br>Verspätete Halte ohne internationale Züge: <b>6.2%</b><br>Anteil internationaler Züge: 6.0%<br>Mittlere Verspätung: 1.22 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:49px;height:10px;display:inline-block"></div> 6.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:66px;height:10px;display:inline-block"></div> 8.3 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:93px;height:10px;display:inline-block"></div> 11.6 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:90px;height:10px;display:inline-block"></div> 11.3 %</td></tr></table>Starker Regen vs. trocken: <b>+5.4 Prozentpunkte</b></div></div>`)[0];
+                popup_dec5230a330c654b92d8e104e4afe493.setContent(html_aba7d083c76e681a5221b2f201854e33);
+            
+        
+
+        circle_marker_860fd561e3e1083493234a6b390ef668.bindPopup(popup_dec5230a330c654b92d8e104e4afe493)
+        ;
+
+        
+    
+    
+            circle_marker_860fd561e3e1083493234a6b390ef668.bindTooltip(
+                `<div>
+                     Zürich HB: 6.9% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_18cfd1bcc7b2f6c76f264681c8204d14 = L.marker(
+                [47.3779, 8.5403],
+                {
+}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+            var div_icon_a6644db883af5c55c5cdea178d8083dc = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(-40px,16px)\"\u003e\u003cb\u003eZ\u00fcrich HB\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e6.9%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_18cfd1bcc7b2f6c76f264681c8204d14.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_18cfd1bcc7b2f6c76f264681c8204d14.setIcon(div_icon_a6644db883af5c55c5cdea178d8083dc);
+            
+    
+            var circle_marker_f26163773a01642c0de6084e7dbdf51a = L.circleMarker(
+                [46.949, 7.4391],
+                {"bubblingMouseEvents": true, "color": "#F2A541", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F2A541", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.190024699227154, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+        var popup_6b1729be1d60a2935deb3b04c9d655a7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b458e29eddc8adf61b918889ecc7087b = $(`<div id="html_b458e29eddc8adf61b918889ecc7087b" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Bern</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>5.1%</b><br>Verspätete Halte ohne internationale Züge: <b>4.6%</b><br>Anteil internationaler Züge: 2.5%<br>Mittlere Verspätung: 0.91 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:38px;height:10px;display:inline-block"></div> 4.8 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:50px;height:10px;display:inline-block"></div> 6.3 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:39px;height:10px;display:inline-block"></div> 4.9 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:75px;height:10px;display:inline-block"></div> 9.3 %</td></tr></table>Starker Regen vs. trocken: <b>+0.1 Prozentpunkte</b></div></div>`)[0];
+                popup_6b1729be1d60a2935deb3b04c9d655a7.setContent(html_b458e29eddc8adf61b918889ecc7087b);
+            
+        
+
+        circle_marker_f26163773a01642c0de6084e7dbdf51a.bindPopup(popup_6b1729be1d60a2935deb3b04c9d655a7)
+        ;
+
+        
+    
+    
+            circle_marker_f26163773a01642c0de6084e7dbdf51a.bindTooltip(
+                `<div>
+                     Bern: 5.1% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_560fa53f29ff7adec865c237bd42baf9 = L.marker(
+                [46.949, 7.4391],
+                {
+}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+            var div_icon_aeef3c337221211b756627fc02058460 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-14px)\"\u003e\u003cb\u003eBern\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e5.1%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_560fa53f29ff7adec865c237bd42baf9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_560fa53f29ff7adec865c237bd42baf9.setIcon(div_icon_aeef3c337221211b756627fc02058460);
+            
+    
+            var circle_marker_c510e9e6c98dd22699ddfd94142cb955 = L.circleMarker(
+                [47.5476, 7.5897],
+                {"bubblingMouseEvents": true, "color": "#E4572E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#E4572E", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 32.05322285076886, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+        var popup_250f31427634ae707620e014b23cdd3c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7cd1ec3b9a90b65a789650c77acd9ae2 = $(`<div id="html_7cd1ec3b9a90b65a789650c77acd9ae2" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Basel SBB</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>10.7%</b><br>Verspätete Halte ohne internationale Züge: <b>6.0%</b><br>Anteil internationaler Züge: 25.4%<br>Mittlere Verspätung: 1.68 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:81px;height:10px;display:inline-block"></div> 10.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:99px;height:10px;display:inline-block"></div> 12.3 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:104px;height:10px;display:inline-block"></div> 13.0 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:141px;height:10px;display:inline-block"></div> 17.6 %</td></tr></table>Starker Regen vs. trocken: <b>+2.9 Prozentpunkte</b></div></div>`)[0];
+                popup_250f31427634ae707620e014b23cdd3c.setContent(html_7cd1ec3b9a90b65a789650c77acd9ae2);
+            
+        
+
+        circle_marker_c510e9e6c98dd22699ddfd94142cb955.bindPopup(popup_250f31427634ae707620e014b23cdd3c)
+        ;
+
+        
+    
+    
+            circle_marker_c510e9e6c98dd22699ddfd94142cb955.bindTooltip(
+                `<div>
+                     Basel SBB: 10.7% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_74096ce21956a48c3136e3d9d5fab427 = L.marker(
+                [47.5476, 7.5897],
+                {
+}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+            var div_icon_26b1106f9bc38a514cfcadbe5c71d452 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(-95px,-14px)\"\u003e\u003cb\u003eBasel SBB\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e10.7%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_74096ce21956a48c3136e3d9d5fab427.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_74096ce21956a48c3136e3d9d5fab427.setIcon(div_icon_26b1106f9bc38a514cfcadbe5c71d452);
+            
+    
+            var circle_marker_80ea6e25c9d7ef226c6fdb50def33f9e = L.circleMarker(
+                [46.2102, 6.1424],
+                {"bubblingMouseEvents": true, "color": "#E4572E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#E4572E", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 25.635407537248028, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+        var popup_2d649ab4c1f9e5eefabf4afab1cca652 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4c9686227489852a1766776c3a4668a3 = $(`<div id="html_4c9686227489852a1766776c3a4668a3" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Genève</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>8.5%</b><br>Verspätete Halte ohne internationale Züge: <b>7.0%</b><br>Anteil internationaler Züge: 13.5%<br>Mittlere Verspätung: 1.21 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:66px;height:10px;display:inline-block"></div> 8.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:70px;height:10px;display:inline-block"></div> 8.7 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:145px;height:10px;display:inline-block"></div> 18.1 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:128px;height:10px;display:inline-block"></div> 16.1 %</td></tr></table>Starker Regen vs. trocken: <b>+9.9 Prozentpunkte</b></div></div>`)[0];
+                popup_2d649ab4c1f9e5eefabf4afab1cca652.setContent(html_4c9686227489852a1766776c3a4668a3);
+            
+        
+
+        circle_marker_80ea6e25c9d7ef226c6fdb50def33f9e.bindPopup(popup_2d649ab4c1f9e5eefabf4afab1cca652)
+        ;
+
+        
+    
+    
+            circle_marker_80ea6e25c9d7ef226c6fdb50def33f9e.bindTooltip(
+                `<div>
+                     Genève: 8.5% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_153584cb3471347c9c8316f157d714fe = L.marker(
+                [46.2102, 6.1424],
+                {
+}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+            var div_icon_ce9a0e905006092ebc592d6e29075c7a = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-14px)\"\u003e\u003cb\u003eGen\u00e8ve\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e8.5%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_153584cb3471347c9c8316f157d714fe.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_153584cb3471347c9c8316f157d714fe.setIcon(div_icon_ce9a0e905006092ebc592d6e29075c7a);
+            
+    
+            var circle_marker_3e3761ea11a8165cf7a54573f1ea1411 = L.circleMarker(
+                [46.5168, 6.6291],
+                {"bubblingMouseEvents": true, "color": "#E4572E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#E4572E", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.301011871564018, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+        var popup_b7d8d5b8c86096357f3673802a202938 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a39b0fec5a4444e54169c9199e3ea019 = $(`<div id="html_a39b0fec5a4444e54169c9199e3ea019" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Lausanne</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>7.4%</b><br>Verspätete Halte ohne internationale Züge: <b>6.8%</b><br>Anteil internationaler Züge: 4.5%<br>Mittlere Verspätung: 1.03 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:55px;height:10px;display:inline-block"></div> 6.9 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:74px;height:10px;display:inline-block"></div> 9.2 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:97px;height:10px;display:inline-block"></div> 12.1 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:100px;height:10px;display:inline-block"></div> 12.5 %</td></tr></table>Starker Regen vs. trocken: <b>+5.2 Prozentpunkte</b></div></div>`)[0];
+                popup_b7d8d5b8c86096357f3673802a202938.setContent(html_a39b0fec5a4444e54169c9199e3ea019);
+            
+        
+
+        circle_marker_3e3761ea11a8165cf7a54573f1ea1411.bindPopup(popup_b7d8d5b8c86096357f3673802a202938)
+        ;
+
+        
+    
+    
+            circle_marker_3e3761ea11a8165cf7a54573f1ea1411.bindTooltip(
+                `<div>
+                     Lausanne: 7.4% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2c532e134f0204f0fd87830f34637a45 = L.marker(
+                [46.5168, 6.6291],
+                {
+}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+            var div_icon_560eff79ea59187363de2ee4d0fb6d9f = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-14px)\"\u003e\u003cb\u003eLausanne\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e7.4%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_2c532e134f0204f0fd87830f34637a45.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2c532e134f0204f0fd87830f34637a45.setIcon(div_icon_560eff79ea59187363de2ee4d0fb6d9f);
+            
+    
+            var circle_marker_8dda4120b0c455d8004944a6adb1a563 = L.circleMarker(
+                [47.5, 8.7237],
+                {"bubblingMouseEvents": true, "color": "#2BB3A3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2BB3A3", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.257828061509043, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+        var popup_0f7285dde05938233ec5e632ebeebec4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_50218657ca7924c710a3835c91058965 = $(`<div id="html_50218657ca7924c710a3835c91058965" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Winterthur</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>4.8%</b><br>Verspätete Halte ohne internationale Züge: <b>3.7%</b><br>Anteil internationaler Züge: 3.9%<br>Mittlere Verspätung: 1.00 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:34px;height:10px;display:inline-block"></div> 4.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:46px;height:10px;display:inline-block"></div> 5.8 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:62px;height:10px;display:inline-block"></div> 7.8 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:53px;height:10px;display:inline-block"></div> 6.7 %</td></tr></table>Starker Regen vs. trocken: <b>+3.6 Prozentpunkte</b><br><i>Schnee: nur 30 Halte, Wert unsicher</i></div></div>`)[0];
+                popup_0f7285dde05938233ec5e632ebeebec4.setContent(html_50218657ca7924c710a3835c91058965);
+            
+        
+
+        circle_marker_8dda4120b0c455d8004944a6adb1a563.bindPopup(popup_0f7285dde05938233ec5e632ebeebec4)
+        ;
+
+        
+    
+    
+            circle_marker_8dda4120b0c455d8004944a6adb1a563.bindTooltip(
+                `<div>
+                     Winterthur: 4.8% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5d8f1a6b9415d1aa6889a0339f827428 = L.marker(
+                [47.5, 8.7237],
+                {
+}
+            ).addTo(feature_group_d58cc3dda7b29cf7c814a664d28fc154);
+        
+    
+            var div_icon_327322c5b9eec682b3fd408d5b931ba5 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-26px)\"\u003e\u003cb\u003eWinterthur\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e4.8%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_5d8f1a6b9415d1aa6889a0339f827428.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5d8f1a6b9415d1aa6889a0339f827428.setIcon(div_icon_327322c5b9eec682b3fd408d5b931ba5);
+            
+    
+            feature_group_d58cc3dda7b29cf7c814a664d28fc154.addTo(map_a60aeb7309ee791bb77889407d0f21f7);
+        
+    
+            var feature_group_7a6da79491de7580249f0465aca474d7 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_0d5f74c0681de780185e1aa5697894a3 = L.circleMarker(
+                [47.3779, 8.5403],
+                {"bubblingMouseEvents": true, "color": "#F2A541", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F2A541", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.595881704940258, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+        var popup_57d5a915cbe6306091e252ff66ad312c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_11fcdfe8598fa55b1cd44a851618cc01 = $(`<div id="html_11fcdfe8598fa55b1cd44a851618cc01" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Zürich HB</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>6.9%</b><br>Verspätete Halte ohne internationale Züge: <b>6.2%</b><br>Anteil internationaler Züge: 6.0%<br>Mittlere Verspätung: 1.22 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:49px;height:10px;display:inline-block"></div> 6.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:66px;height:10px;display:inline-block"></div> 8.3 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:93px;height:10px;display:inline-block"></div> 11.6 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:90px;height:10px;display:inline-block"></div> 11.3 %</td></tr></table>Starker Regen vs. trocken: <b>+5.4 Prozentpunkte</b></div></div>`)[0];
+                popup_57d5a915cbe6306091e252ff66ad312c.setContent(html_11fcdfe8598fa55b1cd44a851618cc01);
+            
+        
+
+        circle_marker_0d5f74c0681de780185e1aa5697894a3.bindPopup(popup_57d5a915cbe6306091e252ff66ad312c)
+        ;
+
+        
+    
+    
+            circle_marker_0d5f74c0681de780185e1aa5697894a3.bindTooltip(
+                `<div>
+                     Zürich HB: 6.2% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5c4254d028eb872cee92d5b41c3bcfa3 = L.marker(
+                [47.3779, 8.5403],
+                {
+}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+            var div_icon_736e221a921256aef46ece669669e2ae = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(-40px,16px)\"\u003e\u003cb\u003eZ\u00fcrich HB\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e6.2%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_5c4254d028eb872cee92d5b41c3bcfa3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5c4254d028eb872cee92d5b41c3bcfa3.setIcon(div_icon_736e221a921256aef46ece669669e2ae);
+            
+    
+            var circle_marker_76d6d50364ef6379e27398b2a3d4a051 = L.circleMarker(
+                [46.949, 7.4391],
+                {"bubblingMouseEvents": true, "color": "#2BB3A3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2BB3A3", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.683178028445317, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+        var popup_82ae743cb1bffae432395a3669f34e98 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3aa1cbe378a30f65130324f07688365d = $(`<div id="html_3aa1cbe378a30f65130324f07688365d" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Bern</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>5.1%</b><br>Verspätete Halte ohne internationale Züge: <b>4.6%</b><br>Anteil internationaler Züge: 2.5%<br>Mittlere Verspätung: 0.91 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:38px;height:10px;display:inline-block"></div> 4.8 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:50px;height:10px;display:inline-block"></div> 6.3 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:39px;height:10px;display:inline-block"></div> 4.9 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:75px;height:10px;display:inline-block"></div> 9.3 %</td></tr></table>Starker Regen vs. trocken: <b>+0.1 Prozentpunkte</b></div></div>`)[0];
+                popup_82ae743cb1bffae432395a3669f34e98.setContent(html_3aa1cbe378a30f65130324f07688365d);
+            
+        
+
+        circle_marker_76d6d50364ef6379e27398b2a3d4a051.bindPopup(popup_82ae743cb1bffae432395a3669f34e98)
+        ;
+
+        
+    
+    
+            circle_marker_76d6d50364ef6379e27398b2a3d4a051.bindTooltip(
+                `<div>
+                     Bern: 4.6% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_88b1353bb00a21a83fff54c294b7097b = L.marker(
+                [46.949, 7.4391],
+                {
+}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+            var div_icon_0c8312e89d6378b119248f2225e96129 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-14px)\"\u003e\u003cb\u003eBern\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e4.6%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_88b1353bb00a21a83fff54c294b7097b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_88b1353bb00a21a83fff54c294b7097b.setIcon(div_icon_0c8312e89d6378b119248f2225e96129);
+            
+    
+            var circle_marker_f370e4caf0c1448980fd73e2d26c9012 = L.circleMarker(
+                [47.5476, 7.5897],
+                {"bubblingMouseEvents": true, "color": "#F2A541", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F2A541", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.004164664424156, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+        var popup_6446149ddaa52ee119ea429d4785a07f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_83a0c64b29193ea4d5e7fde3a2ffc36e = $(`<div id="html_83a0c64b29193ea4d5e7fde3a2ffc36e" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Basel SBB</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>10.7%</b><br>Verspätete Halte ohne internationale Züge: <b>6.0%</b><br>Anteil internationaler Züge: 25.4%<br>Mittlere Verspätung: 1.68 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:81px;height:10px;display:inline-block"></div> 10.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:99px;height:10px;display:inline-block"></div> 12.3 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:104px;height:10px;display:inline-block"></div> 13.0 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:141px;height:10px;display:inline-block"></div> 17.6 %</td></tr></table>Starker Regen vs. trocken: <b>+2.9 Prozentpunkte</b></div></div>`)[0];
+                popup_6446149ddaa52ee119ea429d4785a07f.setContent(html_83a0c64b29193ea4d5e7fde3a2ffc36e);
+            
+        
+
+        circle_marker_f370e4caf0c1448980fd73e2d26c9012.bindPopup(popup_6446149ddaa52ee119ea429d4785a07f)
+        ;
+
+        
+    
+    
+            circle_marker_f370e4caf0c1448980fd73e2d26c9012.bindTooltip(
+                `<div>
+                     Basel SBB: 6.0% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_77bdf948167cdb7bb53611ac733e4a44 = L.marker(
+                [47.5476, 7.5897],
+                {
+}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+            var div_icon_4334fc30f4ffc08e3b76cb2a9e609366 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(-95px,-14px)\"\u003e\u003cb\u003eBasel SBB\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e6.0%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_77bdf948167cdb7bb53611ac733e4a44.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_77bdf948167cdb7bb53611ac733e4a44.setIcon(div_icon_4334fc30f4ffc08e3b76cb2a9e609366);
+            
+    
+            var circle_marker_b65fef221468f1e2d5452e3a40fc2de6 = L.circleMarker(
+                [46.2102, 6.1424],
+                {"bubblingMouseEvents": true, "color": "#F2A541", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F2A541", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.99032703823123, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+        var popup_6d8b29add4d7f02ee3ca3222f16730cb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_52fd26dd76f61c57e073a0a200f793c0 = $(`<div id="html_52fd26dd76f61c57e073a0a200f793c0" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Genève</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>8.5%</b><br>Verspätete Halte ohne internationale Züge: <b>7.0%</b><br>Anteil internationaler Züge: 13.5%<br>Mittlere Verspätung: 1.21 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:66px;height:10px;display:inline-block"></div> 8.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:70px;height:10px;display:inline-block"></div> 8.7 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:145px;height:10px;display:inline-block"></div> 18.1 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:128px;height:10px;display:inline-block"></div> 16.1 %</td></tr></table>Starker Regen vs. trocken: <b>+9.9 Prozentpunkte</b></div></div>`)[0];
+                popup_6d8b29add4d7f02ee3ca3222f16730cb.setContent(html_52fd26dd76f61c57e073a0a200f793c0);
+            
+        
+
+        circle_marker_b65fef221468f1e2d5452e3a40fc2de6.bindPopup(popup_6d8b29add4d7f02ee3ca3222f16730cb)
+        ;
+
+        
+    
+    
+            circle_marker_b65fef221468f1e2d5452e3a40fc2de6.bindTooltip(
+                `<div>
+                     Genève: 7.0% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_386bc8140ab4825de74331dbca7de4fe = L.marker(
+                [46.2102, 6.1424],
+                {
+}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+            var div_icon_fdd6b7c51ac4c94dfa7238f119cf506f = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-14px)\"\u003e\u003cb\u003eGen\u00e8ve\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e7.0%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_386bc8140ab4825de74331dbca7de4fe.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_386bc8140ab4825de74331dbca7de4fe.setIcon(div_icon_fdd6b7c51ac4c94dfa7238f119cf506f);
+            
+    
+            var circle_marker_8d0f772ca89d4d48e289f881a793d24d = L.circleMarker(
+                [46.5168, 6.6291],
+                {"bubblingMouseEvents": true, "color": "#F2A541", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F2A541", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.26621046482517, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+        var popup_3f4cf74b352eb2076b5c172ada9fe133 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_47f41ff04aee96dca3bbe41562c0fa4a = $(`<div id="html_47f41ff04aee96dca3bbe41562c0fa4a" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Lausanne</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>7.4%</b><br>Verspätete Halte ohne internationale Züge: <b>6.8%</b><br>Anteil internationaler Züge: 4.5%<br>Mittlere Verspätung: 1.03 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:55px;height:10px;display:inline-block"></div> 6.9 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:74px;height:10px;display:inline-block"></div> 9.2 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:97px;height:10px;display:inline-block"></div> 12.1 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:100px;height:10px;display:inline-block"></div> 12.5 %</td></tr></table>Starker Regen vs. trocken: <b>+5.2 Prozentpunkte</b></div></div>`)[0];
+                popup_3f4cf74b352eb2076b5c172ada9fe133.setContent(html_47f41ff04aee96dca3bbe41562c0fa4a);
+            
+        
+
+        circle_marker_8d0f772ca89d4d48e289f881a793d24d.bindPopup(popup_3f4cf74b352eb2076b5c172ada9fe133)
+        ;
+
+        
+    
+    
+            circle_marker_8d0f772ca89d4d48e289f881a793d24d.bindTooltip(
+                `<div>
+                     Lausanne: 6.8% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3e1c7076200c95ce3aead2b104377b2e = L.marker(
+                [46.5168, 6.6291],
+                {
+}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+            var div_icon_6369a40089b12f0dd9845f992a526aa8 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-14px)\"\u003e\u003cb\u003eLausanne\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e6.8%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_3e1c7076200c95ce3aead2b104377b2e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3e1c7076200c95ce3aead2b104377b2e.setIcon(div_icon_6369a40089b12f0dd9845f992a526aa8);
+            
+    
+            var circle_marker_0110743e9e3f972527ef33e09fff52f9 = L.circleMarker(
+                [47.5, 8.7237],
+                {"bubblingMouseEvents": true, "color": "#2BB3A3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2BB3A3", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.14335461404527, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+        var popup_5d2a09c52e1ea9bcaa56a3f2e6d9e81c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8ff64c7346548307f991d5d3cd930b11 = $(`<div id="html_8ff64c7346548307f991d5d3cd930b11" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Winterthur</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>4.8%</b><br>Verspätete Halte ohne internationale Züge: <b>3.7%</b><br>Anteil internationaler Züge: 3.9%<br>Mittlere Verspätung: 1.00 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:34px;height:10px;display:inline-block"></div> 4.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:46px;height:10px;display:inline-block"></div> 5.8 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:62px;height:10px;display:inline-block"></div> 7.8 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:53px;height:10px;display:inline-block"></div> 6.7 %</td></tr></table>Starker Regen vs. trocken: <b>+3.6 Prozentpunkte</b><br><i>Schnee: nur 30 Halte, Wert unsicher</i></div></div>`)[0];
+                popup_5d2a09c52e1ea9bcaa56a3f2e6d9e81c.setContent(html_8ff64c7346548307f991d5d3cd930b11);
+            
+        
+
+        circle_marker_0110743e9e3f972527ef33e09fff52f9.bindPopup(popup_5d2a09c52e1ea9bcaa56a3f2e6d9e81c)
+        ;
+
+        
+    
+    
+            circle_marker_0110743e9e3f972527ef33e09fff52f9.bindTooltip(
+                `<div>
+                     Winterthur: 3.7% (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_27c0d8986f6bdc9637392819e9dd968a = L.marker(
+                [47.5, 8.7237],
+                {
+}
+            ).addTo(feature_group_7a6da79491de7580249f0465aca474d7);
+        
+    
+            var div_icon_b0c64eac01ea5c405383ee05224b6439 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-26px)\"\u003e\u003cb\u003eWinterthur\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e3.7%\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_27c0d8986f6bdc9637392819e9dd968a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_27c0d8986f6bdc9637392819e9dd968a.setIcon(div_icon_b0c64eac01ea5c405383ee05224b6439);
+            
+    
+            feature_group_7a6da79491de7580249f0465aca474d7.addTo(map_a60aeb7309ee791bb77889407d0f21f7);
+        
+    
+            var feature_group_4bc1854e1d5016e1eb0994aa4ad7e471 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_bed1343884bff6b51fdc74b6f03976dc = L.circleMarker(
+                [47.3779, 8.5403],
+                {"bubblingMouseEvents": true, "color": "#E4572E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#E4572E", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.323565711061743, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+        var popup_3903c74f28ff7273a24a153e70ac9086 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_38fdf62a37ae3b5fec69089c34aef7c1 = $(`<div id="html_38fdf62a37ae3b5fec69089c34aef7c1" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Zürich HB</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>6.9%</b><br>Verspätete Halte ohne internationale Züge: <b>6.2%</b><br>Anteil internationaler Züge: 6.0%<br>Mittlere Verspätung: 1.22 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:49px;height:10px;display:inline-block"></div> 6.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:66px;height:10px;display:inline-block"></div> 8.3 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:93px;height:10px;display:inline-block"></div> 11.6 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:90px;height:10px;display:inline-block"></div> 11.3 %</td></tr></table>Starker Regen vs. trocken: <b>+5.4 Prozentpunkte</b></div></div>`)[0];
+                popup_3903c74f28ff7273a24a153e70ac9086.setContent(html_38fdf62a37ae3b5fec69089c34aef7c1);
+            
+        
+
+        circle_marker_bed1343884bff6b51fdc74b6f03976dc.bindPopup(popup_3903c74f28ff7273a24a153e70ac9086)
+        ;
+
+        
+    
+    
+            circle_marker_bed1343884bff6b51fdc74b6f03976dc.bindTooltip(
+                `<div>
+                     Zürich HB: +5.4 Pp. (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0fc4e661a2477896376c1ed4b65518cf = L.marker(
+                [47.3779, 8.5403],
+                {
+}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+            var div_icon_14b0bc1725fd76656c4dd7f6e24832ce = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(-40px,16px)\"\u003e\u003cb\u003eZ\u00fcrich HB\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e+5.4 Pp.\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_0fc4e661a2477896376c1ed4b65518cf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0fc4e661a2477896376c1ed4b65518cf.setIcon(div_icon_14b0bc1725fd76656c4dd7f6e24832ce);
+            
+    
+            var circle_marker_d3a8c599787d6243e37979e1a97e46f1 = L.circleMarker(
+                [46.949, 7.4391],
+                {"bubblingMouseEvents": true, "color": "#2BB3A3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2BB3A3", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.340606085633046, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+        var popup_379202b627d4b8695db3c046d1d54763 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0f1a0ed70733168bde45e4b1f6397aeb = $(`<div id="html_0f1a0ed70733168bde45e4b1f6397aeb" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Bern</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>5.1%</b><br>Verspätete Halte ohne internationale Züge: <b>4.6%</b><br>Anteil internationaler Züge: 2.5%<br>Mittlere Verspätung: 0.91 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:38px;height:10px;display:inline-block"></div> 4.8 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:50px;height:10px;display:inline-block"></div> 6.3 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:39px;height:10px;display:inline-block"></div> 4.9 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:75px;height:10px;display:inline-block"></div> 9.3 %</td></tr></table>Starker Regen vs. trocken: <b>+0.1 Prozentpunkte</b></div></div>`)[0];
+                popup_379202b627d4b8695db3c046d1d54763.setContent(html_0f1a0ed70733168bde45e4b1f6397aeb);
+            
+        
+
+        circle_marker_d3a8c599787d6243e37979e1a97e46f1.bindPopup(popup_379202b627d4b8695db3c046d1d54763)
+        ;
+
+        
+    
+    
+            circle_marker_d3a8c599787d6243e37979e1a97e46f1.bindTooltip(
+                `<div>
+                     Bern: +0.1 Pp. (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_8860ad14da75f7e0e21bc4d7e007709c = L.marker(
+                [46.949, 7.4391],
+                {
+}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+            var div_icon_eba678ed31af9dec87ebac83fcc65a84 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-14px)\"\u003e\u003cb\u003eBern\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e+0.1 Pp.\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_8860ad14da75f7e0e21bc4d7e007709c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8860ad14da75f7e0e21bc4d7e007709c.setIcon(div_icon_eba678ed31af9dec87ebac83fcc65a84);
+            
+    
+            var circle_marker_b2b8a8de4634914c72751da812e7eaf4 = L.circleMarker(
+                [47.5476, 7.5897],
+                {"bubblingMouseEvents": true, "color": "#F2A541", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F2A541", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.55571167373702, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+        var popup_7fd6d6970154d98a258e0a7ff216059e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9420a732ae9535992794f69fe5f09d7f = $(`<div id="html_9420a732ae9535992794f69fe5f09d7f" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Basel SBB</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>10.7%</b><br>Verspätete Halte ohne internationale Züge: <b>6.0%</b><br>Anteil internationaler Züge: 25.4%<br>Mittlere Verspätung: 1.68 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:81px;height:10px;display:inline-block"></div> 10.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:99px;height:10px;display:inline-block"></div> 12.3 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:104px;height:10px;display:inline-block"></div> 13.0 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:141px;height:10px;display:inline-block"></div> 17.6 %</td></tr></table>Starker Regen vs. trocken: <b>+2.9 Prozentpunkte</b></div></div>`)[0];
+                popup_7fd6d6970154d98a258e0a7ff216059e.setContent(html_9420a732ae9535992794f69fe5f09d7f);
+            
+        
+
+        circle_marker_b2b8a8de4634914c72751da812e7eaf4.bindPopup(popup_7fd6d6970154d98a258e0a7ff216059e)
+        ;
+
+        
+    
+    
+            circle_marker_b2b8a8de4634914c72751da812e7eaf4.bindTooltip(
+                `<div>
+                     Basel SBB: +2.9 Pp. (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fc84bd3e7ae2c8277e7ea8cad2d72742 = L.marker(
+                [47.5476, 7.5897],
+                {
+}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+            var div_icon_4324f2ca14c6a39d7e7dfe46805f2afb = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(-95px,-14px)\"\u003e\u003cb\u003eBasel SBB\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e+2.9 Pp.\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_fc84bd3e7ae2c8277e7ea8cad2d72742.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_fc84bd3e7ae2c8277e7ea8cad2d72742.setIcon(div_icon_4324f2ca14c6a39d7e7dfe46805f2afb);
+            
+    
+            var circle_marker_8b2af0fd9eef78270018bc3cee8a3286 = L.circleMarker(
+                [46.2102, 6.1424],
+                {"bubblingMouseEvents": true, "color": "#E4572E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#E4572E", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 35.65173297296571, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+        var popup_bdc30de6f9910eb74fecd725dcf68b14 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_46a893f8e3d75351159e410bd2b80b00 = $(`<div id="html_46a893f8e3d75351159e410bd2b80b00" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Genève</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>8.5%</b><br>Verspätete Halte ohne internationale Züge: <b>7.0%</b><br>Anteil internationaler Züge: 13.5%<br>Mittlere Verspätung: 1.21 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:66px;height:10px;display:inline-block"></div> 8.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:70px;height:10px;display:inline-block"></div> 8.7 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:145px;height:10px;display:inline-block"></div> 18.1 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:128px;height:10px;display:inline-block"></div> 16.1 %</td></tr></table>Starker Regen vs. trocken: <b>+9.9 Prozentpunkte</b></div></div>`)[0];
+                popup_bdc30de6f9910eb74fecd725dcf68b14.setContent(html_46a893f8e3d75351159e410bd2b80b00);
+            
+        
+
+        circle_marker_8b2af0fd9eef78270018bc3cee8a3286.bindPopup(popup_bdc30de6f9910eb74fecd725dcf68b14)
+        ;
+
+        
+    
+    
+            circle_marker_8b2af0fd9eef78270018bc3cee8a3286.bindTooltip(
+                `<div>
+                     Genève: +9.9 Pp. (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_40d2610fac8ad687eefa132b943c439c = L.marker(
+                [46.2102, 6.1424],
+                {
+}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+            var div_icon_690232c0a1dd4a573d5fa2872ec33f6a = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-14px)\"\u003e\u003cb\u003eGen\u00e8ve\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e+9.9 Pp.\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_40d2610fac8ad687eefa132b943c439c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_40d2610fac8ad687eefa132b943c439c.setIcon(div_icon_690232c0a1dd4a573d5fa2872ec33f6a);
+            
+    
+            var circle_marker_a12b224b720530324541e61740d592a4 = L.circleMarker(
+                [46.5168, 6.6291],
+                {"bubblingMouseEvents": true, "color": "#E4572E", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#E4572E", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.550663765329016, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+        var popup_432af120916bbe73990168bf742043c3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_bbf23d931f0ed0ae165bf4a73ed076c4 = $(`<div id="html_bbf23d931f0ed0ae165bf4a73ed076c4" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Lausanne</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>7.4%</b><br>Verspätete Halte ohne internationale Züge: <b>6.8%</b><br>Anteil internationaler Züge: 4.5%<br>Mittlere Verspätung: 1.03 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:55px;height:10px;display:inline-block"></div> 6.9 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:74px;height:10px;display:inline-block"></div> 9.2 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:97px;height:10px;display:inline-block"></div> 12.1 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:100px;height:10px;display:inline-block"></div> 12.5 %</td></tr></table>Starker Regen vs. trocken: <b>+5.2 Prozentpunkte</b></div></div>`)[0];
+                popup_432af120916bbe73990168bf742043c3.setContent(html_bbf23d931f0ed0ae165bf4a73ed076c4);
+            
+        
+
+        circle_marker_a12b224b720530324541e61740d592a4.bindPopup(popup_432af120916bbe73990168bf742043c3)
+        ;
+
+        
+    
+    
+            circle_marker_a12b224b720530324541e61740d592a4.bindTooltip(
+                `<div>
+                     Lausanne: +5.2 Pp. (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_bbe194eaa9c8c4a2fdbc4510f47498b4 = L.marker(
+                [46.5168, 6.6291],
+                {
+}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+            var div_icon_0136d67a9c50a1b3f463c71199e2c794 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-14px)\"\u003e\u003cb\u003eLausanne\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e+5.2 Pp.\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_bbe194eaa9c8c4a2fdbc4510f47498b4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bbe194eaa9c8c4a2fdbc4510f47498b4.setIcon(div_icon_0136d67a9c50a1b3f463c71199e2c794);
+            
+    
+            var circle_marker_467449b7aaafa2fd3e77b4baedb42f79 = L.circleMarker(
+                [47.5, 8.7237],
+                {"bubblingMouseEvents": true, "color": "#F2A541", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F2A541", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.7555800159424, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+        var popup_6ef5dd45a3ba66b45119d5a7d5daa539 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b93c112857c2b55382b37faab0b09261 = $(`<div id="html_b93c112857c2b55382b37faab0b09261" style="width: 100.0%; height: 100.0%;"><div style="font-size:12px;width:270px"><b style="font-size:14px">Winterthur</b><br>Verspätete Halte (≥ 3 Min.), alle Züge: <b>4.8%</b><br>Verspätete Halte ohne internationale Züge: <b>3.7%</b><br>Anteil internationaler Züge: 3.9%<br>Mittlere Verspätung: 1.00 Min.<br><br><b>Verspätete Halte nach Wetter</b><table><tr><td style="padding-right:8px">Trocken</td><td><div style="background:#8A94A6;width:34px;height:10px;display:inline-block"></div> 4.2 %</td></tr><tr><td style="padding-right:8px">Leichter Regen</td><td><div style="background:#7FB8E6;width:46px;height:10px;display:inline-block"></div> 5.8 %</td></tr><tr><td style="padding-right:8px">Starker Regen</td><td><div style="background:#1E8FD5;width:62px;height:10px;display:inline-block"></div> 7.8 %</td></tr><tr><td style="padding-right:8px">Schnee</td><td><div style="background:#2BB3A3;width:53px;height:10px;display:inline-block"></div> 6.7 %</td></tr></table>Starker Regen vs. trocken: <b>+3.6 Prozentpunkte</b><br><i>Schnee: nur 30 Halte, Wert unsicher</i></div></div>`)[0];
+                popup_6ef5dd45a3ba66b45119d5a7d5daa539.setContent(html_b93c112857c2b55382b37faab0b09261);
+            
+        
+
+        circle_marker_467449b7aaafa2fd3e77b4baedb42f79.bindPopup(popup_6ef5dd45a3ba66b45119d5a7d5daa539)
+        ;
+
+        
+    
+    
+            circle_marker_467449b7aaafa2fd3e77b4baedb42f79.bindTooltip(
+                `<div>
+                     Winterthur: +3.6 Pp. (anklicken für Details)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0d074a1fa56cc3633c25944a565e1ec4 = L.marker(
+                [47.5, 8.7237],
+                {
+}
+            ).addTo(feature_group_4bc1854e1d5016e1eb0994aa4ad7e471);
+        
+    
+            var div_icon_5a507470b252be05523ee6619950dc15 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:12px;color:#0B1530;white-space:nowrap;line-height:1.2;text-shadow:0 0 3px white,0 0 3px white,0 0 3px white;transform:translate(16px,-26px)\"\u003e\u003cb\u003eWinterthur\u003c/b\u003e\u003cbr\u003e\u003cspan style=\"font-size:13px;font-weight:bold\"\u003e+3.6 Pp.\u003c/span\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_0d074a1fa56cc3633c25944a565e1ec4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0d074a1fa56cc3633c25944a565e1ec4.setIcon(div_icon_5a507470b252be05523ee6619950dc15);
+            
+    
+            feature_group_4bc1854e1d5016e1eb0994aa4ad7e471.addTo(map_a60aeb7309ee791bb77889407d0f21f7);
+        
+    
+            var layer_control_49ac4a86af7998a476056f634e7f1f7b_layers = {
+                base_layers : {
+                    "1 \u00b7 Versp\u00e4tungen: alle Z\u00fcge" : feature_group_d58cc3dda7b29cf7c814a664d28fc154,
+                    "2 \u00b7 Versp\u00e4tungen: ohne internationale Z\u00fcge" : feature_group_7a6da79491de7580249f0465aca474d7,
+                    "3 \u00b7 Wettereffekt: starker Regen vs. trocken" : feature_group_4bc1854e1d5016e1eb0994aa4ad7e471,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_49ac4a86af7998a476056f634e7f1f7b = L.control.layers(
+                layer_control_49ac4a86af7998a476056f634e7f1f7b_layers.base_layers,
+                layer_control_49ac4a86af7998a476056f634e7f1f7b_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_a60aeb7309ee791bb77889407d0f21f7);
+
+        
+</script>
+</html>
