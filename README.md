@@ -156,21 +156,73 @@ Interaktive Karte (`karte_verspaetungen.html`) mit drei Ansichten:
 - [x] k-means: Wettertypen bilden und Verspätungsquoten vergleichen
 - [x] Karte der Bahnhöfe mit Verspätungsquoten (folium)
 - [x] Code öffentlich auf GitHub
-- [ ] Präsentation: Results & Discussion, Conclusions, Reflexion zur KI-Nutzung, Anhang
+- [x] Präsentation: Results & Discussion, Conclusions, Reflexion zur KI-Nutzung, Anhang (Entwurf)
 - [ ] Videoaufnahme (15 Min.) und Abgabe auf Moodle (10.1.2027)
 
 ## KI-Nutzung
 
-Die Nutzung von KI wird laufend dokumentiert und in der Präsentation reflektiert.
+Der Einsatz von KI ist im Modul ausdrücklich erwünscht. Wir dokumentieren hier ausführlich, **wofür** wir KI eingesetzt haben, **wie** wir damit gearbeitet haben, **was gut funktioniert hat** und **wo es Probleme gab**. Die Reflexion ist auch Teil der Präsentation (Folien 23–24).
 
-| Tool | Wofür |
+### Eingesetzte Tools
+
+| Tool | Einsatz |
 |---|---|
-| Claude (Anthropic) | Code für Datenaufbereitung, EDA und Modell; Erklärung der Methoden und Gütemasse; Umsetzung der Dozenten-Rückmeldung |
+| **Claude (Anthropic)** im Chat, mit Zugriff auf unseren Projektordner | Unterstützung beim Programmieren, Erklären von Methoden, Prüfen von Daten, Entwürfe für Notebook-Texte, README und Präsentation |
+| **VS Code** mit Jupyter | Ausführen, Testen und Anpassen aller Notebooks durch uns |
+| **Git / GitHub** | Versionierung; jeder Schritt wurde von uns geprüft und committet |
 
-**Erfahrungen bisher**
-- ➕ Schnelle Umsetzung von Analysen und Grafiken, verständliche Erklärungen zu Odds Ratios, Precision und Recall
-- ➖ Änderungen der KI an Notebooks, die gleichzeitig in VS Code geöffnet waren, wurden durch das Autosave wieder überschrieben; Lösung: neue Dateinamen bzw. Änderungen selbst einfügen
-- ➖ `%pip install` scheiterte, weil die `.venv` mit uv ohne pip erstellt wurde; Lösung: `uv pip install`
-- ➖ Mehrere Anläufe bei der Karte: Ein Vorschlag der KI zerstörte die Notebook-Darstellung in VS Code, ein anderer verhinderte das Laden der Karte (Skript lief vor der Kartenerstellung); Kartenhintergründe (CartoDB, OpenStreetMap) funktionierten nicht ohne API-Key bzw. lokal
-- ➖ Die KI konnte `statsmodels` und `folium` in ihrer Umgebung nicht ausführen; der Code wurde dort mit Ersatzberechnungen geprüft und bei uns ausgeführt
-- ➖ Ergebnisse und Interpretationen müssen selbst geprüft und verstanden werden, um sie in der Präsentation erklären zu können
+### Unsere Arbeitsweise mit KI
+
+- **Forschungsfrage, Hypothesen und Entscheidungen lagen bei uns.** Die KI hat uns bei der Umsetzung unterstützt, zum Beispiel mit Code-Vorschlägen, Erklärungen und Textentwürfen.
+- **Wir haben jede Aufgabe selbst formuliert**, zum Beispiel: „Kann man die internationalen Züge integrieren oder rausnehmen?“, „Die Erklärung zur ANOVA verstehe ich nicht, bitte ausführlicher“ oder „Die Karte muss ohne Klick verständlich sein“.
+- **Wir haben jedes Notebook selbst ausgeführt** und die Ergebnisse geprüft. Wenn etwas nicht funktionierte, haben wir das Problem mit Screenshot oder Fehlermeldung zurückgemeldet und die Lösung gemeinsam mit der KI erarbeitet.
+- **Wir haben nachgefragt, bis wir die Methoden selbst erklären konnten.** Das betrifft unter anderem Odds Ratios, die Umrechnung von Odds in Wahrscheinlichkeiten, Precision und Recall, die Prüfgrössen F und H sowie den Chi-Quadrat-Test.
+- **Alle Zahlen in Präsentation und README stammen aus unseren Notebooks.**
+
+### Einsatz nach Projektphase
+
+| Phase | Unterstützung durch KI | Unser Anteil |
+|---|---|---|
+| **Rückmeldung zur Konzeptpräsentation** | Auswertung von Anteil und Verspätung internationaler Züge; Vorschlag, sie als Variable zu markieren statt zu entfernen | Rückmeldung des Dozenten eingebracht; Entscheid, die Züge in der Stichprobe zu behalten und als Kontrollvariable zu nutzen; Notebook `02` geprüft und eingebunden |
+| **Datenbank** | SQL-Befehl, um die Spalte `international` nachträglich in SQLite zu ergänzen; Anpassung der Pipeline | Code in `01_vorbereitung_daten.ipynb` eingefügt und ausgeführt |
+| **Explorative Datenanalyse** | Entwurf für `03_eda.ipynb` mit Tabellen, Grafiken und ersten Interpretationen | Ausgeführt, geprüft, Notebooks neu nummeriert, Verweise angepasst |
+| **Modell** | Code für logistische Regression, Train/Test-Split, Gütemasse und Gruppenmodelle; Erklärung der Gütemasse | Ergebnisse hinterfragt (z.B. H2: „Die Aufsummierung stimmt doch trotzdem?“) → Interpretation zu „teilweise bestätigt“ präzisiert; Erklärungen und Rechenbeispiel (3 mm Regen) ergänzt |
+| **Statistische Tests** | Code für ANOVA, Kruskal-Wallis und Chi-Quadrat inkl. Effektstärken; ausführliche Erklärungen | Ausführlichere Erklärungen eingefordert (F vs. H, kritische Werte); lesbare p-Werte („< 0.001“) verlangt |
+| **k-means** | Code für Standardisierung, Ellbogen-Methode, Silhouette und Clustering | Grafik kritisch geprüft: Frage nach den Einheiten von Regen und Schnee sowie nach Schneefall bei +5 °C |
+| **Datenprüfung** | Nachgeprüft, dass `precipitation` den Schnee als Wasseräquivalent enthält (Verhältnis Schnee/Niederschlag nie über 0.70) | Die Frage aufgeworfen; Erklärung als Einschränkung übernommen |
+| **Karte** | Code für die folium-Karte in mehreren Iterationen | Im Browser getestet, Probleme zurückgemeldet; verlangt, dass Grösse, Farbe und Wettereffekt direkt auf der Karte verständlich sind |
+| **Dokumentation** | Entwürfe für README, Markdown-Zellen und Präsentation | Überprüft, korrigiert und ergänzt; Präsentation im eigenen Design |
+
+### Vorteile
+
+- **Tempo:** Analysen, Grafiken und Dokumentation konnten wir deutlich schneller umsetzen als ohne KI.
+- **Erklärungen auf Nachfrage:** Die KI hat Methoden Schritt für Schritt und mit unseren eigenen Zahlen erklärt, zum Beispiel wie aus einer Odds Ratio von 1.29 bei 3 mm Regen eine Wahrscheinlichkeit von ca. 14 % statt 7 % wird.
+- **Datenprüfung:** Auf unsere Nachfrage hin hat die KI die Daten direkt überprüft, zum Beispiel ob Schnee im Niederschlag enthalten ist. Sie hat auch die Rückmeldung des Dozenten mit Zahlen belegt.
+- **Einheitliche Dokumentation:** Notebooks, README und Präsentation verwenden dieselben Zahlen und Begriffe.
+- **Lernen:** Durch das Nachfragen haben wir die Methoden besser verstanden, als wenn wir nur Code kopiert hätten.
+
+### Nachteile und was nicht funktioniert hat
+
+| Problem | Was passiert ist | Lösung |
+|---|---|---|
+| **Autosave in VS Code** | Änderungen der KI an Notebooks, die bei uns geöffnet waren, wurden vom Autosave sofort wieder überschrieben. | Neue Dateinamen verwenden bzw. Änderungen selbst einfügen; Dateien vor KI-Änderungen schliessen |
+| **pip fehlte** | `%pip install folium` scheiterte, weil unsere `.venv` mit uv ohne pip erstellt wurde. | `uv pip install folium` im Terminal |
+| **KI konnte nicht alles ausführen** | `statsmodels` und `folium` waren in der Umgebung der KI nicht installiert. Der Code wurde dort mit Ersatzberechnungen geprüft. | Ausführung und Kontrolle bei uns |
+| **Karte: Darstellung zerstört** | Ein Vorschlag der KI (`display(HTML(...))`) hat die ganze Notebook-Darstellung in VS Code verstellt. | Vorschlag rückgängig gemacht, Ausgabe gelöscht, Karte im Browser öffnen |
+| **Karte: wurde nicht geladen** | Ein Skript zum Umschalten der Legende lief vor der Kartenerstellung, die Karte blieb leer. | Skript erst nach dem Laden der Seite ausführen |
+| **Karte: Hintergrund** | CartoDB verlangt inzwischen einen API-Key, OpenStreetMap blockierte die Kacheln lokal. | Wechsel auf Esri-Kartenhintergrund |
+| **Karte: Lesbarkeit** | Beschriftungen und Kreise überlappten, und ohne Erklärung war unklar, was Grösse und Farbe bedeuten. | Mehrere Iterationen: kleinere Kreise, Namensschilder, drei getrennte Ansichten, wechselnde Legende |
+| **Veraltete Verweise** | Nach unserer Umbenennung der Notebooks verwies ein Text noch auf den alten Dateinamen. | Von uns korrigiert |
+| **Zu technische Erklärungen** | Die ersten Erklärungen zur ANOVA und zum Chi-Quadrat-Test waren für uns schwer verständlich. | Ausführlichere Erklärungen mit Beispielen und kritischen Werten eingefordert |
+| **Zu einfache Interpretation** | Die erste Interpretation zu H2 lautete „nicht bestätigt“, obwohl die Aufsummierung von Verspätungen in den Daten sichtbar ist. | Nach unserer Rückfrage zu „teilweise bestätigt“ präzisiert |
+| **Verbindung** | Der Zugriff der KI auf unseren Ordner war zeitweise unterbrochen. | Datei manuell übernommen |
+
+### Fazit zur KI-Nutzung
+
+KI hat unsere Arbeit stark beschleunigt und uns beim Verstehen der Methoden geholfen. Sie ist aber ein Werkzeug und kein Ersatz für eigenes Verständnis. Mehrere Vorschläge funktionierten nicht auf Anhieb, und einzelne Interpretationen mussten wir korrigieren. Entscheidend war, dass wir jedes Ergebnis selbst ausgeführt, geprüft und hinterfragt haben. Unsere wichtigsten Learnings:
+
+1. Jedes Ergebnis selbst prüfen, ausführen und vergleichen.
+2. Nachfragen, bis wir eine Methode selbst erklären können.
+3. In kleinen Schritten arbeiten und oft committen.
+4. Dateien schliessen, bevor die KI sie ändert, oder Änderungen selbst einfügen.
+5. Entscheidungen und Interpretation bleiben beim Team.
