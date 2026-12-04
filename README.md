@@ -53,6 +53,8 @@ Join-Schlüssel zwischen Zug- und Wetterdaten: **Stadt + Datum + Stunde**. Gespe
 | `02_internationale_zuege.ipynb` | Rückmeldung aus der Konzeptpräsentation: Einfluss von Zügen aus dem Ausland (ICE, EC, TGV, RJX, NJ, TER) |
 | `03_eda.ipynb` | Explorative Datenanalyse: Verteilung der Verspätungen, Zugarten (SQL), Tageszeit, Wetter, Monate, Korrelationen |
 | `04_modell.ipynb` | Logistische Regression mit Modellbewertung und Gruppenvergleich Fern- vs. Regionalverkehr |
+| `05_tests_clustering_karte.ipynb` | ANOVA, Kruskal-Wallis- und Chi-Quadrat-Test, k-means-Clustering der Wetterlagen, interaktive Karte |
+| `karte_verspaetungen.html` | Interaktive Karte der sechs Bahnhöfe (im Browser öffnen) |
 | `project_transit_weather.db` | SQLite-Datenbank mit dem fertigen Datensatz |
 | `chart_*.png` | Grafiken aus den Notebooks |
 | `requirements.txt` | Python-Pakete |
@@ -65,7 +67,9 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Die Notebooks `02` bis `04` lesen direkt aus `project_transit_weather.db` und laufen ohne weitere Downloads.
+Die Notebooks `02` bis `05` lesen direkt aus `project_transit_weather.db` und laufen ohne weitere Downloads.
+
+Die `.venv` wurde mit [uv](https://docs.astral.sh/uv/) erstellt und enthält kein `pip`. Fehlende Pakete installiert man dort mit `uv pip install <paket>` (z.B. `uv pip install folium` für die Karte).
 
 Um den Datensatz mit `01_vorbereitung_daten.ipynb` neu zu erstellen, müssen die Tagesdateien der Ist-Daten von [archive.opentransportdata.swiss](https://archive.opentransportdata.swiss/) in den Ordner `ist_daten/` gelegt werden (wegen ihrer Grösse nicht im Repository). Verwendete Tage 2024: 1.–12. Januar, 8.–19. Februar, 5.–16. März, 12.–23. April, 20.–31. Mai, 16.–27. Juni.
 
@@ -105,13 +109,53 @@ Beim Standard-Schwellenwert 0.5 erkennt das Modell praktisch keine Verspätung (
 | **H2** | ⚠️ teilweise: Fernzüge sind häufiger verspätet (Aufsummierung), der Effekt des lokalen Wetters ist aber in beiden Gruppen gleich gross |
 | **H3** | ✅ bestätigt: Zugherkunft und Tageszeit wirken stärker als das Wetter; mässige Vorhersagegüte (AUC 0.69) |
 
-**Einschränkungen:** Das Wetter wird nur am Messbahnhof erfasst, nicht entlang der ganzen Strecke. Im Testmonat Juni gibt es weder Schnee noch Frost. Mögliche weitere Ursachen (Störungen, Bauarbeiten, Unfälle) sind nicht in den Daten.
+### Statistische Tests
+
+| Test | Vergleich | Ergebnis | p-Wert | Effektstärke |
+|---|---|---|---|---|
+| ANOVA | Fern- vs. Regionalverkehr | 1.47 vs. 0.88 Min., F = 825 | < 0.001 | eta² = 0.005 |
+| ANOVA | 6 Städte | Basel 1.68 bis Bern 0.91 Min., F = 125 | < 0.001 | eta² = 0.004 |
+| Kruskal-Wallis | beide Vergleiche (ohne Normalverteilungsannahme) | H = 605 bzw. 4'036 | < 0.001 | – |
+| Chi-Quadrat | Anteil verspätet je Stadt | Chi² = 921.8, df = 5 | < 0.001 | Cramér's V = 0.078 |
+
+Die Unterschiede sind signifikant, aber klein: Bei 150'000 Halten wird auch ein kleiner Effekt signifikant.
+
+### k-means: Wetterlagen
+
+Die 6'912 Wetterstunden wurden standardisiert und mit k = 4 geclustert (Wahl über Ellbogen-Methode und Silhouette-Wert):
+
+| Wetterlage | Merkmale | Verspätete Halte |
+|---|---|---:|
+| Warm & trocken | ca. 18 °C, kaum Niederschlag | 7.3 % |
+| Kühl & trocken | ca. 5 °C, kaum Niederschlag | 6.9 % |
+| Starkregen | ca. 2.3 mm/h | 10.9 % |
+| Schnee | ca. 0.9 cm/h bei ca. 3 °C | 13.5 % |
+
+→ Bestätigt H1 mit einer unabhängigen Methode.
+
+### Karte
+
+Interaktive Karte (`karte_verspaetungen.html`) mit drei Ansichten:
+- **Alle Züge:** Basel am unpünktlichsten (10.7 %), Winterthur am pünktlichsten (4.8 %).
+- **Ohne internationale Züge:** Basel sinkt auf 6.0 %, Genf ist dann am unpünktlichsten (7.0 %).
+- **Wettereffekt bei starkem Regen:** Genf am anfälligsten (+9.9 Prozentpunkte, 8.2 % → 18.1 %), Bern praktisch ohne Effekt (+0.1).
+
+→ Der Einfluss des Wetters ist räumlich sehr unterschiedlich.
+
+**Einschränkungen:**
+- Das Wetter wird nur am Messbahnhof erfasst, nicht entlang der ganzen Strecke.
+- Die Wetterdaten sind modelliert (Open-Meteo, Rasterzelle) und nicht am Bahnhof gemessen. Deshalb kann Schneefall auch bei leicht positiven Temperaturen auftreten.
+- `precipitation` (mm) enthält Regen und Schnee als Wasseräquivalent; `snowfall` (cm) ist nur der Schneeanteil.
+- Im Testmonat Juni gibt es weder Schnee noch Frost.
+- Schnee und Starkregen sind selten (z.B. nur 43 Schneestunden); Werte für diese Lagen sind unsicherer.
+- Mögliche weitere Ursachen (Störungen, Bauarbeiten, Unfälle) sind nicht in den Daten.
 
 ## Nächste Schritte
 
-- [ ] ANOVA (mit p-Wert): Verspätungsminuten zwischen Zuggruppen und Städten
-- [ ] k-means: Wettertypen bilden und Verspätungsquoten vergleichen
-- [ ] Karte der Bahnhöfe mit Verspätungsquoten (folium)
+- [x] ANOVA (mit p-Wert): Verspätungsminuten zwischen Zuggruppen und Städten
+- [x] k-means: Wettertypen bilden und Verspätungsquoten vergleichen
+- [x] Karte der Bahnhöfe mit Verspätungsquoten (folium)
+- [x] Code öffentlich auf GitHub
 - [ ] Präsentation: Results & Discussion, Conclusions, Reflexion zur KI-Nutzung, Anhang
 - [ ] Videoaufnahme (15 Min.) und Abgabe auf Moodle (10.1.2027)
 
@@ -126,4 +170,7 @@ Die Nutzung von KI wird laufend dokumentiert und in der Präsentation reflektier
 **Erfahrungen bisher**
 - ➕ Schnelle Umsetzung von Analysen und Grafiken, verständliche Erklärungen zu Odds Ratios, Precision und Recall
 - ➖ Änderungen der KI an Notebooks, die gleichzeitig in VS Code geöffnet waren, wurden durch das Autosave wieder überschrieben; Lösung: neue Dateinamen bzw. Änderungen selbst einfügen
+- ➖ `%pip install` scheiterte, weil die `.venv` mit uv ohne pip erstellt wurde; Lösung: `uv pip install`
+- ➖ Mehrere Anläufe bei der Karte: Ein Vorschlag der KI zerstörte die Notebook-Darstellung in VS Code, ein anderer verhinderte das Laden der Karte (Skript lief vor der Kartenerstellung); Kartenhintergründe (CartoDB, OpenStreetMap) funktionierten nicht ohne API-Key bzw. lokal
+- ➖ Die KI konnte `statsmodels` und `folium` in ihrer Umgebung nicht ausführen; der Code wurde dort mit Ersatzberechnungen geprüft und bei uns ausgeführt
 - ➖ Ergebnisse und Interpretationen müssen selbst geprüft und verstanden werden, um sie in der Präsentation erklären zu können
